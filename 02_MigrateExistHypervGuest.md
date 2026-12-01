@@ -79,13 +79,15 @@ tells how to install driver and change to VirtIO SCSI controller
 
 In Virtual Machine Manager,  
 when adding disk, set Cache Mode to "none", Discard mode to "unmap"  
-Add detect_zeros unmap to disk XML to prevent "File size" grow on write zero behavior  
 Add rotation rate tell guest OS this is SSD  
 It will looks like
 ```
   <driver name="qemu" type="qcow2" cache="none" discard="unmap" detect_zeroes="unmap"/>
   <target dev="sda" bus="scsi" rotation_rate="1"/>
 ```
+About `detect_zeroes="unmap"`: Add to disk XML can prevent "File size" grow on write zero behavior  
+but it cause **file system error** on many of my Windows 11 NTFS guest and **lost some files** in the end.  
+The option may only fit legacy operating system that not support SSD trim.
 
 ### Convert exist vhdx file and reduce file size
 Convert vhdx to qcow2  
