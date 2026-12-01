@@ -82,10 +82,10 @@ when adding disk, set Cache Mode to "none", Discard mode to "unmap"
 Add rotation rate tell guest OS this is SSD  
 It will looks like
 ```
-  <driver name="qemu" type="qcow2" cache="none" discard="unmap" detect_zeroes="unmap"/>
+  <driver name="qemu" type="qcow2" cache="none" discard="unmap"/>
   <target dev="sda" bus="scsi" rotation_rate="1"/>
 ```
-About `detect_zeroes="unmap"`: Add to disk XML can prevent "File size" grow on write zero behavior  
+About `detect_zeroes="unmap"`: Add to `driver` XML can prevent "File size" grow on write zero behavior  
 but it cause **file system error** on many of my Windows 11 NTFS guest and **lost some files** in the end.  
 The option may only fit legacy operating system that not support SSD trim.
 

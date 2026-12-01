@@ -35,7 +35,7 @@ then system drive
 Assume Disk 1 is system drive, disk 2 to SCSI XML looks like:
 ```
 <disk type="file" device="disk">
-  <driver name="qemu" type="qcow2" cache="none" discard="unmap" detect_zeroes="unmap"/>
+  <driver name="qemu" type="qcow2" cache="none" discard="unmap"/>
   ...
   <target dev="sdb" bus="scsi" rotation_rate="1"/>
   <address type="drive" controller="0" bus="0" target="0" unit="1"/>
