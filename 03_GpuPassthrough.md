@@ -213,7 +213,7 @@ Add a input device in Virtual Machine Manager,
 switch to XML, replace everything with
 ```
 <input type="evdev">
-  <source dev="/dev/input/by-path/platform-i8042-serio-0-event-kbd" grab="all" grabToggle="ctrl-ctrl" repeat="on"/>
+  <source dev="/dev/input/by-path/platform-i8042-serio-0-event-kbd" grab="all" repeat="on"/>
 </input>
 ```
 Get "source dev" path with command  
