@@ -1,3 +1,45 @@
+# Host OS performance optimization
+
+## Overcommit
+Configure Debian 13 to use zswap and lz4  
+Unlike Windows, KVM allow allocate more than physical RAM and move inactive RAM to disk  
+Not all VM actively use physical RAM,  
+allow inactive RAM to be swapped to run more VM at same time,  
+can even compress before write to disk
+
+Remove the two lines (by default file is empty) from config file  
+`sudo nano /etc/initramfs-tools/modules`
+```
+lz4
+lz4_compress
+```
+`sudo update-initramfs -u`  
+If see swap partition warning and swap parition has removed and plan to not have one  
+`sudo nano /etc/initramfs-tools/conf.d/resume`
+```
+RESUME=none
+```
+`sudo update-initramfs -u`
+
+Append grub argument  
+`sudo nano /etc/default/grub`
+```
+GRUB_CMDLINE_LINUX_DEFAULT=... zswap.enabled=1
+```
+`sudo update-grub`
+
+Add lz4 to tmpfiles.d  
+`sudo nano /etc/modules-load.d/lz4.conf`
+```
+lz4
+lz4_compress
+```
+`sudo nano /etc/tmpfiles.d/zswap.conf`
+```
+w /sys/module/zswap/parameters/compressor - - - - lz4
+```
+`sudo reboot`
+
 # Guest OS performance optimization
 https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Performance_tuning
 
